@@ -1,0 +1,10 @@
+{"type":"start","session":{"id":"s_synthetic002"}}
+{"type":"status","phase":"starting"}
+{"type":"status","phase":"thinking"}
+{"type":"agent-tool","tool":{"id":"call_g2","name":"glob","args":{"pattern":"kb/**/*.md"},"state":"running","verb":"Listing files","target":"kb/**/*.md","scope":"read"}}
+{"type":"agent-tool","tool":{"id":"call_g2","name":"glob","args":{"pattern":"kb/**/*.md"},"state":"done","verb":"Listed files","target":"kb/**/*.md","durationMs":10}}
+{"type":"agent-tool","tool":{"id":"call_r3","name":"read","args":{"file_path":"kb\\README.md"},"state":"running","verb":"Reading a file","target":"kb\\README.md"}}
+{"type":"agent-tool","tool":{"id":"call_r3","name":"read","args":{"file_path":"kb\\README.md"},"state":"done","verb":"Read a file","target":"kb\\README.md","durationMs":6}}
+{"type":"delta","text":"The knowledge base already covers the standard requisition-to-invoice flow; "}
+{"type":"delta","text":"no further research is needed for this question."}
+{"type":"done"}

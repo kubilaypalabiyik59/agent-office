@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Office — D365 Consultant Team</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage">
+        <div id="game"></div>
+        <div id="connbar">
+          <span id="conn" class="off">● offline</span>
+          <span id="runstate"></span>
+        </div>
+      </div>
+      <aside id="panel">
+        <section id="approvals-card" class="card hidden">
+          <h2 id="approvals-title">✋ Approvals needed</h2>
+          <div id="approval-list"></div>
+        </section>
+        <section id="conv-card" class="card">
+          <div class="conv-head">
+            <h2 id="conv-title">Conversation</h2>
+            <div class="head-actions">
+              <div class="lang-toggle" role="group" aria-label="Language">
+                <button id="lang-tr" type="button">TR</button>
+                <button id="lang-en" type="button">EN</button>
+              </div>
+              <button id="replay-demo" type="button">Replay demo</button>
+            </div>
+          </div>
+          <div class="conv-tabs">
+            <button id="tab-chat" type="button" class="active">💬 Chat</button>
+            <button id="tab-timeline" type="button">🕒 Timeline</button>
+          </div>
+          <div id="conv-pane">
+            <div id="conv-thread"></div>
+            <div id="conv-working" class="hidden">🕰 The team is working…</div>
+          </div>
+          <div id="timeline-pane" class="hidden">
+            <ul id="timeline-list"></ul>
+          </div>
+          <form id="ask-form">
+            <textarea
+              id="ask-text"
+              rows="2"
+              placeholder="Ask the team… (Enter sends, Shift+Enter adds a line)"
+            ></textarea>
+            <button id="ask-button" type="submit">Send</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

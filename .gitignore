@@ -1,0 +1,22 @@
+# Secrets - never commit
+.env
+
+# Node
+node_modules/
+
+# Server run logs (backend stdout/stderr redirects)
+backend/server-*.txt
+
+sessions/
+frontend/dist/
+
+# Vendor pixel-art packs (licenses forbid redistribution); synced locally by
+# scripts/sync-vendor-assets.mjs. Never commit.
+frontend/public/assets/vendor/
+
+# Screenshots of the scale-test scene contain vendor sprite pixels and the
+# licenses forbid redistributing the asset files. Keep them out of git.
+docs/*.png
+
+# Customer-data audit: names real customers; must never enter the repo.
+docs/customer-data-audit.md

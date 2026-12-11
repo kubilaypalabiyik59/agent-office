@@ -1,0 +1,4 @@
+# Normalize line endings: store text files with LF in the repo and check
+# them out with LF, overriding core.autocrlf. Binary files are auto-detected
+# (text=auto) and left untouched.
+* text=auto eol=lf

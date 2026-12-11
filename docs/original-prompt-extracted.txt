@@ -1,0 +1,70 @@
+You are helping me build "Agent Office": a local web app that visualizes my
+D365 consultant agents (solution-architect, finance, procurement, sales,
+inventory-warehouse, production) as 2D characters working in an office.
+When one agent delegates to another, I want to see it happen live:
+characters walk to each other's desks, speech bubbles show what is asked,
+icons show who is researching, waiting or done.
+
+Work in a NEW folder: agent-office/. Do not modify the existing agents/
+or kb/ folders.
+
+ARCHITECTURE (do not deviate without asking me):
+- Strata runs the agents. The app only observes and visualizes.
+- Backend: Node.js + TypeScript (strict). Holds the Strata API key in a
+  .env file (add .env to .gitignore, never log the key). Sends my
+  question to Strata, reads the event stream, converts it to our own
+  event schema, and pushes events to the browser over WebSocket.
+  Also writes every session to sessions/<timestamp>.jsonl for replay.
+- Frontend: Phaser 3 + TypeScript + Vite. Office scene, characters,
+  bubbles, detail panel, input box for my question.
+- The browser never talks to Strata directly.
+
+OUR EVENT SCHEMA (the only thing the frontend knows about):
+{ "type": "delegate",  "from": "...", "to": "...", "summary": "one line" }
+{ "type": "tool_call", "agent": "...", "tool": "...", "summary": "..." }
+{ "type": "answer",    "from": "...", "to": "...", "summary": "...",
+  "confidence": "verified|partially verified|not verified", "full": "..." }
+{ "type": "status",    "agent": "...", "state": "idle|thinking|researching|waiting|done" }
+{ "type": "final",     "text": "..." }
+All Strata-specific parsing lives in ONE adapter module
+(backend/src/strata-adapter.ts). If Strata's format changes, only this
+file changes.
+
+PHASES — STOP after each phase, show me the result, and wait for my OK:
+
+PHASE 1 — Discover Strata's real event format.
+- Find how Strata's API works (endpoint, auth, streaming, how subagent
+  activity appears). Check Strata's own docs/config on this machine.
+- Write a tiny script that sends one question that triggers at least one
+  subagent, and saves the RAW stream to samples/raw-stream-1.txt.
+- Report to me: endpoint, auth method, and exactly how delegation,
+  tool calls and subagent answers appear in the raw stream.
+  If subagent activity is NOT visible in the stream, tell me and stop.
+
+PHASE 2 — Backend + adapter.
+- Implement the adapter against the real sample from Phase 1.
+- Unit tests for the adapter using the saved sample file.
+- WebSocket server + JSONL session logging.
+
+PHASE 3 — Frontend MVP.
+- One fixed office map (simple shapes or free placeholder sprites are
+  fine), architect in the center, 5 specialist desks around.
+- delegate: sender walks to receiver's desk, bubble shows summary.
+- status: small icon above character (book = researching,
+  clock = waiting, check = done).
+- Click a character: side panel with its latest full message,
+  sources and confidence.
+- Input box to send my question; final answer shown in a panel.
+
+PHASE 4 — Replay.
+- Load a sessions/*.jsonl file and replay it at 1x / 2x / 4x speed.
+
+NOT IN SCOPE NOW: sound, bookshelf animation, timeline, multiple rooms,
+authentication, deployment.
+
+QUALITY RULES:
+- TypeScript strict mode, small modules, clear names.
+- No placeholder logic presented as finished; say what is stubbed.
+- A README with how to run backend and frontend.
+
+Start with PHASE 1 only.
