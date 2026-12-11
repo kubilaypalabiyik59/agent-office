@@ -35,7 +35,9 @@ replayed through the exact same pipeline.
 
 ## Demo
 
-*(Demo video placeholder — the video will be added here.)*
+https://github.com/user-attachments/assets/028d65a3-2c81-4c97-8b2d-1fc2a8a1edf7
+
+
 
 ## Stack
 
